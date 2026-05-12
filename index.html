@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilot Pacer — Le dossier de course premium, automatisé</title>
+<meta name="description" content="Pilot Pacer analyse votre historique de running et produit votre dossier de course personnalisé. Méthodologie scientifique, livrable premium, sans Strava.">
+<meta property="og:title" content="Pilot Pacer — Le dossier de course premium">
+<meta property="og:description" content="Analyse running scientifique. Garmin, Suunto, Apple Health. Sans Strava.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pilotpacer.app">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,Segoe UI,sans-serif;background:#0a0f14;color:#e2e8f0;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+nav{padding:24px 0;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:18px;letter-spacing:-0.3px;color:#fff}
+.logo span{color:#22d3ee}
+nav a{color:#94a3b8;text-decoration:none;margin-left:24px;font-size:14px}
+nav a:hover{color:#22d3ee}
+.hero{padding:96px 0 64px;text-align:center}
+.eyebrow{display:inline-block;color:#22d3ee;text-transform:uppercase;letter-spacing:3px;font-size:11px;font-weight:700;margin-bottom:24px;padding:6px 14px;background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.3);border-radius:20px}
+h1{font-size:54px;font-weight:900;letter-spacing:-2px;line-height:1.05;color:#f8fafc;margin-bottom:24px;background:linear-gradient(180deg,#fff 0%,#94a3b8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sub{font-size:20px;color:#cbd5e1;max-width:640px;margin:0 auto 40px;font-weight:400}
+.cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#0891b2 0%,#0e7490 100%);color:#fff;padding:14px 28px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px;transition:transform 0.15s}
+.cta:hover{transform:translateY(-1px)}
+.cta-sec{display:inline-flex;align-items:center;gap:8px;color:#cbd5e1;padding:14px 22px;font-weight:500;text-decoration:none;font-size:15px;margin-left:8px}
+.cta-sec:hover{color:#22d3ee}
+.diff{padding:80px 0;border-top:1px solid #1e293b}
+.diff h2{font-size:32px;font-weight:800;color:#f8fafc;margin-bottom:14px;letter-spacing:-0.8px;text-align:center}
+.diff .lede{text-align:center;color:#94a3b8;max-width:600px;margin:0 auto 56px;font-size:17px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{background:#0f1419;border:1px solid #1e293b;border-radius:14px;padding:24px}
+.feat-icon{display:inline-flex;width:38px;height:38px;background:rgba(34,211,238,0.1);color:#22d3ee;align-items:center;justify-content:center;border-radius:10px;font-size:20px;margin-bottom:14px}
+.feat h3{font-size:16px;font-weight:700;color:#f8fafc;margin-bottom:6px}
+.feat p{color:#94a3b8;font-size:14px;line-height:1.55}
+.sources{padding:80px 0;border-top:1px solid #1e293b}
+.sources h2{font-size:28px;font-weight:800;color:#f8fafc;margin-bottom:12px;letter-spacing:-0.5px;text-align:center}
+.sources .lede{text-align:center;color:#94a3b8;max-width:580px;margin:0 auto 48px}
+.src-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:780px;margin:0 auto}
+.src{background:#0f1419;border:1px solid #1e293b;border-radius:12px;padding:18px;text-align:center}
+.src-name{font-size:14px;font-weight:700;color:#f8fafc;margin-bottom:4px}
+.src-status{font-size:11px;color:#94a3b8;text-transform:uppercase;letter-spacing:1px}
+.src.coming{opacity:0.55}
+.method{padding:80px 0;border-top:1px solid #1e293b}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.method h2{font-size:28px;font-weight:800;color:#f8fafc;margin-bottom:18px;letter-spacing:-0.5px}
+.method p{color:#94a3b8;margin-bottom:14px;font-size:15px}
+.method ul{list-style:none;padding:0}
+.method li{padding:10px 0;border-top:1px solid #1e293b;color:#cbd5e1;font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.method li:first-child{border-top:none}
+.method li strong{color:#22d3ee;font-weight:600}
+.method li span{color:#64748b;font-size:12px}
+.cta-final{padding:96px 0;text-align:center;border-top:1px solid #1e293b}
+.cta-final h2{font-size:38px;font-weight:800;color:#f8fafc;margin-bottom:14px;letter-spacing:-1px}
+.cta-final p{color:#94a3b8;font-size:17px;margin-bottom:32px;max-width:520px;margin-left:auto;margin-right:auto}
+footer{padding:40px 0 60px;border-top:1px solid #1e293b;text-align:center;color:#64748b;font-size:13px}
+footer a{color:#94a3b8;text-decoration:none;margin:0 10px}
+footer a:hover{color:#22d3ee}
+.legal{margin-top:14px;font-size:11px;color:#475569}
+@media (max-width:720px){
+  h1{font-size:36px}
+  .sub{font-size:17px}
+  .feats,.src-grid,.method-grid{grid-template-columns:1fr;gap:14px}
+  .cta-final h2{font-size:28px}
+  nav a{margin-left:14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="logo">Pilot<span>Pacer</span></div>
+  <div>
+    <a href="#method">Méthode</a>
+    <a href="#sources">Sources</a>
+    <a href="mailto:laurent@pilotpacer.app">Contact</a>
+  </div>
+</nav>
+<section class="hero">
+  <div class="eyebrow">Beta privée · Premium</div>
+  <h1>Le dossier de course<br>premium, automatisé.</h1>
+  <p class="sub">Pilot Pacer analyse votre historique de course et produit votre préparation race-specific : profil physiologique, plan d'entraînement scientifique, debrief post-séance détaillé. Sans Strava, sans bullshit.</p>
+  <a href="mailto:laurent@pilotpacer.app?subject=Acc%C3%A8s%20beta%20Pilot%20Pacer" class="cta">Demander un accès beta →</a>
+  <a href="#method" class="cta-sec">Voir la méthode</a>
+</section>
+<section class="diff">
+  <h2>Pas une app de plus.</h2>
+  <p class="lede">Là où les apps grand public livrent des plans génériques 5K-10K-HM-Marathon, Pilot Pacer produit un <strong>dossier de course</strong> en 11 sections, basé sur votre historique réel.</p>
+  <div class="feats">
+    <div class="feat"><div class="feat-icon">🧬</div><h3>Profil physiologique réel</h3><p>VMA cross-validée par 4 méthodes (Daniels VDOT, Mercier, Riegel, % FCmax). Pas d'estimation grossière.</p></div>
+    <div class="feat"><div class="feat-icon">🗺️</div><h3>Parcours depuis chez vous</h3><p>Routes d'entraînement générées depuis votre domicile, avec traces GPS de vos propres sorties.</p></div>
+    <div class="feat"><div class="feat-icon">📋</div><h3>Debrief post-séance</h3><p>PDF 11 sections après chaque séance : note /10, fractions isolées, dérive cardiaque, roadmap recadrée.</p></div>
+    <div class="feat"><div class="feat-icon">🎯</div><h3>Race-specific</h3><p>Digitalisation du parcours officiel de votre course cible (PDF officiel → polyline GPS).</p></div>
+    <div class="feat"><div class="feat-icon">💪</div><h3>Renfo adapté</h3><p>Routines de renforcement personnalisées selon âge, sexe et antécédents (méta-analyse Lauersen 2018).</p></div>
+    <div class="feat"><div class="feat-icon">🔐</div><h3>Vos données restent à vous</h3><p>Hébergement EU, chiffrement, jamais utilisées pour entraîner un modèle IA, jamais vendues.</p></div>
+  </div>
+</section>
+<section class="sources" id="sources">
+  <h2>Connectez votre montre, pas votre vie sociale.</h2>
+  <p class="lede">Sources directes — pas d'intermédiaire qui décime vos données. FIT brut, R-R, HRV, Training Readiness.</p>
+  <div class="src-grid">
+    <div class="src"><div class="src-name">Garmin Connect</div><div class="src-status">Bientôt</div></div>
+    <div class="src"><div class="src-name">Suunto Cloud</div><div class="src-status">Bientôt</div></div>
+    <div class="src"><div class="src-name">Apple Health</div><div class="src-status">Bientôt</div></div>
+    <div class="src"><div class="src-name">Import FIT/GPX</div><div class="src-status">Disponible</div></div>
+    <div class="src coming"><div class="src-name">Polar Flow</div><div class="src-status">Q3 2026</div></div>
+    <div class="src coming"><div class="src-name">COROS</div><div class="src-status">Q3 2026</div></div>
+    <div class="src coming"><div class="src-name">Health Connect</div><div class="src-status">Q4 2026</div></div>
+    <div class="src coming"><div class="src-name">Wahoo</div><div class="src-status">Q4 2026</div></div>
+  </div>
+</section>
+<section class="method" id="method">
+  <div class="method-grid">
+    <div>
+      <h2>Méthodologie scientifique validée.</h2>
+      <p>Pilot Pacer s'appuie sur des protocoles publiés et validés, croisés entre eux pour réduire l'incertitude.</p>
+      <p>Pas de "modèle IA boîte noire entraîné sur vos données" — la mécanique est explicable et la précision est contrôlée à chaque étape.</p>
+    </div>
+    <ul>
+      <li><strong>Daniels VDOT</strong><span>Allures cibles</span></li>
+      <li><strong>Mercier</strong><span>Cross-validation VMA</span></li>
+      <li><strong>Riegel</strong><span>Projection performance</span></li>
+      <li><strong>Furman FIRST</strong><span>Plan 3 séances qualité/sem</span></li>
+      <li><strong>Lauersen 2018</strong><span>Renforcement & prévention blessures</span></li>
+    </ul>
+  </div>
+</section>
+<section class="cta-final">
+  <h2>Préparez votre prochaine course sérieusement.</h2>
+  <p>Beta privée ouverte sur invitation. Premium 29-49 €/mois à la sortie publique.</p>
+  <a href="mailto:laurent@pilotpacer.app?subject=Acc%C3%A8s%20beta%20Pilot%20Pacer" class="cta">Demander un accès beta →</a>
+</section>
+<footer>
+  <a href="/privacy">Confidentialité</a> · <a href="/terms">CGU</a> · <a href="mailto:laurent@pilotpacer.app">Contact</a>
+  <div class="legal">
+    LC2 SARL · 23 rue André Messager · 59130 Lambersart · France<br>
+    SIREN 902 013 531 · TVA FR04 902 013 531 · © 2026 Pilot Pacer
+  </div>
+</footer>
+</div>
+</body>
+</html>
